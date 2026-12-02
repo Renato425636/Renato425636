@@ -51,7 +51,7 @@ def banner(t: dict[str, str]) -> str:
         f'<path d="{waves(W, 236 + i * 6, 10 + i, 3 + i * 0.15, i * 0.5)}" fill="none" stroke="{t["engrave"]}" stroke-width="0.5" opacity="0.35"/>'
         for i in range(8)
     )
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Renato Parente, Senior Data Engineer">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Renato Parente, Data Engineer">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["field"]}"/><stop offset="1" stop-color="{t["deep"]}"/></linearGradient>
     <clipPath id="c"><rect width="{W}" height="{H}" rx="14"/></clipPath>
@@ -64,9 +64,9 @@ def banner(t: dict[str, str]) -> str:
     <text x="1010" y="155" text-anchor="middle" font-family="{MONO}" font-size="13" fill="{t["on2"]}" letter-spacing="1">RP</text>
     <rect x="16" y="16" width="{W - 32}" height="{H - 32}" rx="8" fill="none" stroke="{t["engrave"]}" stroke-opacity="0.45"/>
   </g>
-  <text x="64" y="84" font-family="{MONO}" font-size="13" letter-spacing="2.4" fill="{t["on2"]}">DATA PLATFORM · GOVERNANCE · SECURITY</text>
+  <text x="64" y="84" font-family="{MONO}" font-size="13" letter-spacing="2.4" fill="{t["on2"]}">DATA PLATFORM · BACKEND APIS · GOVERNANCE</text>
   <text x="62" y="152" font-family="{SANS}" font-size="62" font-weight="700" letter-spacing="-1.5" fill="{t["on"]}">Renato Parente</text>
-  <text x="64" y="194" font-family="{SANS}" font-size="24" fill="{t["on2"]}">Senior Data Engineer · GCP and AWS</text>
+  <text x="64" y="194" font-family="{SANS}" font-size="24" fill="{t["on2"]}">Data Engineer · GCP and AWS</text>
   <rect x="64" y="222" width="168" height="30" rx="4" fill="{t["serial_field"]}"/>
   <text x="148" y="242" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="600" letter-spacing="1.2" fill="{t["deep"]}">5+ YEARS IN DATA</text>
   <text x="248" y="242" font-family="{MONO}" font-size="12" letter-spacing="1" fill="{t["on2"]}">São Paulo · UTC−3 · remote / hybrid</text>

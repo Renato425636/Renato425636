@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img alt="Renato Parente, Senior Data Engineer: data platform, governance and security on GCP and AWS" src="assets/banner-light.svg" width="100%">
+  <img alt="Renato Parente, Data Engineer: data platforms, backend APIs and governance on GCP and AWS" src="assets/banner-light.svg" width="100%">
 </picture>
 
 <p align="center">
@@ -9,7 +9,7 @@
   <a href="mailto:renatoassisparente@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-Contact-ad2f1c?style=for-the-badge&logo=gmail&logoColor=white"></a>
 </p>
 
-Data engineer with 5+ years designing and operating data platforms across GCP and AWS. I work on the layer between raw data and the people, services and AI agents that consume it: **platform architecture, backend services for data access, event-driven ingestion, analytical modelling and governance by default**. Currently Data Engineer at Nio; previously Itaú Unibanco.
+Data engineer with 5+ years designing and operating data platforms across GCP and AWS. I work on the layer between raw data and the people, services and AI agents that consume it: **platform architecture, backend APIs and microservices, event-driven ingestion, analytical modelling and governance by default**. Currently Data Engineer at Nio; previously Itaú Unibanco.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-impact-dark.svg">
@@ -26,7 +26,7 @@ Data engineer with 5+ years designing and operating data platforms across GCP an
 | Area | What I built |
 |:--|:--|
 | **Platform & security** | End-to-end PII framework: masking, tokenization, fine-grained IAM/RBAC and Cloud KMS encryption, adopted across 45 GCP projects |
-| **Backend services** | Internal REST/GraphQL APIs (~200 ms responses) and a stateless, multi-tenant access-management service |
+| **Backend services** | Stateless, multi-tenant GraphQL APIs whose authorization layer is reused by several microservices; REST APIs with rate limiting and auditing |
 | **Architecture** | Cross-sandbox sharing on BigQuery Analytics Hub; Knowledge Catalog as the context layer for a multi-agent AI architecture |
 | **Modernisation** | Legacy pipelines migrated to serverless AWS (Glue, Athena, S3) |
 
