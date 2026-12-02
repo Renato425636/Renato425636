@@ -42,7 +42,7 @@ How the reference repositories fit together: producers publish against a contrac
   <img alt="Reference architecture: producers, ingestion with contracts and dead letters, lakehouse with dbt and BigQuery, access API and MCP catalog for consumers, under a governance plane" src="assets/architecture-light.svg" width="100%">
 </picture>
 
-<details>
+<details open>
 <summary><b>Backend: lifecycle of an access-grant request</b></summary>
 <br>
 
@@ -70,7 +70,7 @@ sequenceDiagram
 ```
 </details>
 
-<details>
+<details open>
 <summary><b>AI agents: how a query is made safe</b></summary>
 <br>
 
