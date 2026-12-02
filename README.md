@@ -1,58 +1,43 @@
-# Renato Assis Schiavon Parente
+# Renato Parente
 
-**Engenheiro de Dados & Plataforma** — GCP · AWS · 5+ anos
+**Senior Data Engineer** · data platforms on GCP and AWS · São Paulo, Brazil (UTC−3)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-![GCP](https://img.shields.io/badge/GCP-4285F4?style=flat-square&logo=googlecloud&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
-![Airflow](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)
-![BigQuery](https://img.shields.io/badge/BigQuery-669DF6?style=flat-square&logo=googlebigquery&logoColor=white)
-![PySpark](https://img.shields.io/badge/PySpark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-![Databricks](https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white)
-![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
+I build data platforms that are **governed by default**: personal data masked and tokenized, access granted through APIs instead of tickets, and a metadata catalog that people and AI agents can use without crossing permissions.
 
-Construo a camada entre o dado bruto e quem o consome: frameworks de segurança, serviços de acesso, qualidade de dados e orquestração em escala.
-
-**→ [Portfólio completo](https://renato425636.github.io/analytics-repo/)** — arquitetura, decisões e trade-offs de cada projeto, folha por folha.
+**[Portfolio](https://renato425636.github.io/)** · **[Design docs](https://github.com/Renato425636/data-system-design)** · **[LinkedIn](https://linkedin.com/in/renato-assis-schiavon-parente)** · renatoassisparente@gmail.com
 
 ---
 
-## Experiência
+### Work in production
 
-Atualmente **Engenheiro de Dados II** na Nio (GCP), onde projeto frameworks de segurança e governança de dados, serviços de acesso e pipelines de orquestração em escala. Antes disso, mais de 3 anos no Itaú Unibanco (AWS), passando por Analytics Engineering no maior app bancário da América Latina e modernização de pipelines legados para arquitetura serverless. 5+ anos de experiência ponta a ponta: arquitetura, ingestão, modelagem analítica e disponibilização de dados para BI e Data Science.
+Results from my roles at Nio (GCP) and Itaú Unibanco (AWS). The code belongs to my employers; these are the outcomes.
 
----
+| Case | Impact |
+|---|---|
+| PII security and governance framework, delivered as internal REST/GraphQL APIs (masking, tokenization, IAM/RBAC, Cloud KMS) | adopted by **45 GCP projects** and **5,000+ tables**; ~200 ms responses |
+| Self-service access-management service, stateless and multi-tenant | **~99% less time** to grant access per request |
+| Cross-sandbox data sharing on BigQuery Analytics Hub with governance guardrails | **15+ teams** sharing data without copies |
+| Knowledge Catalog as the context layer for a multi-agent AI architecture | agents find tables by metadata, lineage and semantics, within access rules |
+| Migration of legacy pipelines to serverless AWS (Glue, Athena, S3) | **~43%** of the legacy pipelines; processing **~92% faster** |
 
-## Projetos Profissionais
+### Reference implementations
 
-Frameworks e serviços que espelham padrões usados em produção — segurança, qualidade e acesso a dados.
+Written from scratch with synthetic data, so the patterns can be read and run. Every repo has CI, tests and a design-decisions section.
 
-| Projeto | Descrição | Stack principal | Repositório | Documentação |
-| :--- | :--- | :--- | :--- | :--- |
-| **data-quality-checks** | Framework cross-source de qualidade de dados: três engines (BQ nativa, Soda Core, Flashback Oracle) sob uma interface YAML, resultado auditado no BigQuery | Python · PySpark · BigQuery · Oracle · Soda Core · Airflow | [Repositório](https://github.com/Renato425636/data-quality-checks) | [Docs](https://renato425636.github.io/data-quality-checks/) |
-| **pipeline-observability** | Ciclo declarativo validate → plan → apply para recursos GCP de observabilidade; YAML como fonte de verdade, apply idempotente com audit trail | Python · Cloud Monitoring · Cloud Logging · JSON Schema · GitHub Actions | [Repositório](https://github.com/Renato425636/pipeline-observability) | [Docs](https://renato425636.github.io/pipeline-observability/) |
-| **data-protection-toolkit** | Toolkit de inspeção de PII, mascaramento e classificação de dados sensíveis em GCP e GCS, exposto como microsserviço via FastAPI | Python · FastAPI · Cloud DLP · GCS · BigQuery | [Repositório](https://github.com/Renato425636/data-protection-toolkit) | [Docs](https://renato425636.github.io/data-protection-toolkit/) |
-| **datalake-access-layer** | API de concessão e revogação de acesso ao datalake com núcleo de decisão versionado; separação entre decisão e aplicação, prazo por padrão | Python · FastAPI · GCP IAM · BigQuery | [Repositório](https://github.com/Renato425636/datalake-access-layer) | [Docs](https://renato425636.github.io/datalake-access-layer/) |
+| Repository | What it shows |
+|---|---|
+| [**gcp-data-governance-terraform**](https://github.com/Renato425636/gcp-data-governance-terraform) | Terraform modules: policy tags per sensitivity class, masking rules, one CMEK per domain, group-only access, scheduled DLP scans. Tested with `terraform test` and a mocked provider. |
+| [**agentic-data-catalog**](https://github.com/Renato425636/agentic-data-catalog) | A metadata catalog served to AI agents over MCP. The SQL gateway masks or rejects columns on the parsed query, so `SELECT *` and aliases cannot leak PII. |
+| [**data-access-api**](https://github.com/Renato425636/data-access-api) | Spec-first API design (OpenAPI 3.1): idempotency keys, cursor pagination, RFC 9457 errors, ETag/If-Match, OAuth scopes. Contract tests and Spectral house rules. |
+| [**pii-guard**](https://github.com/Renato425636/pii-guard) | PII detection with Brazilian ids done right (CPF/CNPJ check digits), keyed tokenization, pandas, and a CLI that can gate CI. Property-based tests. |
+| [**streaming-ingestion-reference**](https://github.com/Renato425636/streaming-ingestion-reference) | Pub/Sub → Beam → BigQuery: contract validation, dead-letter routing, event-time windows that revise on late data. |
+| [**dbt-lakehouse-template**](https://github.com/Renato425636/dbt-lakehouse-template) | staging → intermediate → marts with enforced contracts and an idempotent incremental model; CI proves incremental equals full refresh. |
+| [**data-system-design**](https://github.com/Renato425636/data-system-design) | How I design data systems: batch vs. streaming, BigQuery partitioning, idempotency, backfill, SLOs, data contracts, and a worked case study. |
 
----
+### Earlier work
 
-## Estudos & Exploração
+[hephaestus-metric-forge](https://github.com/Renato425636/hephaestus-metric-forge) (stateless metrics API, FastAPI + Polars) · PySpark studies: [etl_dados_olist](https://github.com/Renato425636/etl_dados_olist), [etl_dados_olist_optmization](https://github.com/Renato425636/etl_dados_olist_optmization), [user_sessions](https://github.com/Renato425636/user_sessions), [etl_pyspark_countries](https://github.com/Renato425636/etl_pyspark_countries)
 
-Provas de conceito e exercícios de tuning para validar técnica antes de levar a produção.
+### Stack
 
-| Projeto | Descrição | Stack principal | Repositório | Documentação |
-| :--- | :--- | :--- | :--- | :--- |
-| **etl_dados_olist_optmization** | Tuning de pipeline: efeito de broadcast join e cache no plano de execução e no custo de um ETL pesado | PySpark · Python | [Repositório](https://github.com/Renato425636/etl_dados_olist_optmization) | — |
-| **etl_dados_olist** | Modelagem dimensional: ETL de dados transacionais brutos para star schema pronto para consumo analítico | PySpark · SQL · Python | [Repositório](https://github.com/Renato425636/etl_dados_olist) | [Docs](https://renato425636.github.io/etl_dados_olist/) |
-| **user_sessions** | Sessões de usuário com window functions: agrupamento de logs em sessões com tratamento de intervalo ocioso e evento fora de ordem | PySpark · Python | [Repositório](https://github.com/Renato425636/user_sessions) | [Docs](https://renato425636.github.io/user_sessions/) |
-| **etl_pyspark_countries** | Normalização de JSON aninhado: ingestão de payloads semiestruturados de API com achatamento em tabelas consultáveis e esquema explícito | PySpark · Python | [Repositório](https://github.com/Renato425636/etl_pyspark_countries) | [Docs](https://renato425636.github.io/etl_pyspark_countries/) |
-
----
-
-## Contato
-
-- Portfólio: [renato4256.github.io](https://renato4256.github.io)
-- LinkedIn: [renato-assis-schiavon-parente](https://www.linkedin.com/in/renato-assis-schiavon-parente-a323011b3/)
-- GitHub: [@Renato425636](https://github.com/Renato425636)
-- E-mail: renatoassisparente@gmail.com
+`Python` `SQL` `PySpark` `BigQuery` `Pub/Sub` `Dataflow / Beam` `Kafka` `dbt` `Airflow` `Databricks` `AWS Glue · Athena · S3 · Redshift` `Terraform` `Docker` `CI/CD` `FastAPI` `MCP`
