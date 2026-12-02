@@ -239,7 +239,7 @@ def pipeline(t):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="CI quality gates: lint, types, unit and property tests, contract tests, infrastructure tests, merge">{"".join(g)}</svg>\n'
 
 
-DIVIDERS = {"impact": "Selected impact", "architecture": "Architecture", "work": "Reference work", "engineering": "Engineering practice", "stack": "Toolbox"}
+DIVIDERS = {"impact": "Selected impact", "architecture": "Architecture", "work": "Reference work", "writing": "Writing", "engineering": "Engineering practice", "stack": "Toolbox"}
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

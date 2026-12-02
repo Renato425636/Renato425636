@@ -5,6 +5,7 @@
 
 <p align="center">
   <a href="https://renato425636.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-renato425636.github.io-10353a?style=for-the-badge"></a>
+  <a href="https://renato425636.github.io/blog/"><img alt="Blog" src="https://img.shields.io/badge/Blog-Engineering_notes-ad2f1c?style=for-the-badge"></a>
   <a href="https://linkedin.com/in/renato-assis-schiavon-parente"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Renato_Parente-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
   <a href="mailto:renatoassisparente@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-Contact-ad2f1c?style=for-the-badge&logo=gmail&logoColor=white"></a>
 </p>
@@ -107,6 +108,20 @@ Clean-room implementations of the patterns above, built with synthetic data so t
 </p>
 
 📐 **[data-system-design](https://github.com/Renato425636/data-system-design)**: how I design data systems. Batch vs. streaming, BigQuery partitioning and clustering, idempotency, backfills, SLOs, data contracts, a worked case study and an ADR template.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-writing-dark.svg">
+  <img alt="Writing" src="assets/divider-writing-light.svg" width="100%">
+</picture>
+
+Engineering notes on real data platform decisions, anonymized, in English and Portuguese:
+
+- [1 billion requests in 2 days: what an incident taught me about protecting an API](https://renato425636.github.io/blog/um-bilhao-de-requisicoes/)
+- [From 20 minutes to 10 seconds: data access through an API](https://renato425636.github.io/blog/acesso-por-api/)
+- [Removing PII from analytical queries without slowing teams down](https://renato425636.github.io/blog/pii-nas-consultas/)
+- [Sharing data across 15 teams without copying tables](https://renato425636.github.io/blog/compartilhar-sem-copiar/)
+- [Migrating legacy pipelines to serverless without losing trust in the data](https://renato425636.github.io/blog/migracao-serverless/)
+- [A data catalog as context for AI agents](https://renato425636.github.io/blog/catalogo-para-agentes/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/divider-engineering-dark.svg">
