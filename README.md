@@ -1,86 +1,150 @@
-<h1>Renato Parente</h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="Renato Parente, Senior Data Engineer: data platform, governance and security on GCP and AWS" src="assets/banner-light.svg" width="100%">
+</picture>
 
-<p>
-  <strong>Senior Data Engineer</strong> · Data platforms, governance and security on GCP and AWS<br>
-  São Paulo, Brazil · UTC−3 · open to remote and hybrid roles
+<p align="center">
+  <a href="https://renato425636.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-renato425636.github.io-10353a?style=for-the-badge"></a>
+  <a href="https://linkedin.com/in/renato-assis-schiavon-parente"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Renato_Parente-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+  <a href="mailto:renatoassisparente@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-Contact-ad2f1c?style=for-the-badge&logo=gmail&logoColor=white"></a>
 </p>
 
+Data engineer with 5+ years designing and operating data platforms across GCP and AWS. I work on the layer between raw data and the people, services and AI agents that consume it: **platform architecture, backend services for data access, event-driven ingestion, analytical modelling and governance by default**. Currently Data Engineer at Nio; previously Itaú Unibanco.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-impact-dark.svg">
+  <img alt="Selected impact" src="assets/divider-impact-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg">
+  <img alt="45 GCP projects on the PII governance framework; 5,000+ tables masked, tokenized and encrypted; ~99% less time to grant data access; 15+ teams sharing data without copies; ~92% faster processing after serverless migration" src="assets/impact-light.svg" width="100%">
+</picture>
+
+<sub>Outcomes from production work at Nio (GCP) and Itaú Unibanco (AWS). That code belongs to my employers and is not published here.</sub>
+
+| Area | What I built |
+|:--|:--|
+| **Platform & security** | End-to-end PII framework: masking, tokenization, fine-grained IAM/RBAC and Cloud KMS encryption, adopted across 45 GCP projects |
+| **Backend services** | Internal REST/GraphQL APIs (~200 ms responses) and a stateless, multi-tenant access-management service |
+| **Architecture** | Cross-sandbox sharing on BigQuery Analytics Hub; Knowledge Catalog as the context layer for a multi-agent AI architecture |
+| **Modernisation** | Legacy pipelines migrated to serverless AWS (Glue, Athena, S3) |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-architecture-dark.svg">
+  <img alt="Architecture" src="assets/divider-architecture-light.svg" width="100%">
+</picture>
+
+How the reference repositories fit together: producers publish against a contract, the lakehouse keeps models idempotent, and every consumer, human or agent, goes through an access layer. A governance plane applies to every layer.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
+  <img alt="Reference architecture: producers, ingestion with contracts and dead letters, lakehouse with dbt and BigQuery, access API and MCP catalog for consumers, under a governance plane" src="assets/architecture-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>Backend: lifecycle of an access-grant request</b></summary>
+<br>
+
+From [data-access-api](https://github.com/Renato425636/data-access-api). Each step is a design decision: scopes before validation, idempotency before any write, and the IAM change applied only after the grant is recorded.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant API as Access API
+    participant S as Grant store
+    participant IAM as Data platform IAM
+    C->>API: POST /v1/grants · Bearer token · Idempotency-Key
+    API->>API: verify token and grants:write scope
+    API->>API: validate body against OpenAPI schema
+    alt key already used with same body
+        API-->>C: 201 replayed response (no duplicate grant)
+    else key reused with different body
+        API-->>C: 409 problem+json
+    else new key
+        API->>S: insert grant (expires_at, justification, audit)
+        API->>IAM: apply role to group or service account
+        API-->>C: 201 Created · Location · ETag · RateLimit
+    end
+```
+</details>
+
+<details>
+<summary><b>AI agents: how a query is made safe</b></summary>
+<br>
+
+From [agentic-data-catalog](https://github.com/Renato425636/agentic-data-catalog). Permissions are enforced on the parsed SQL, never in the prompt.
+
+```mermaid
+flowchart LR
+    A[AI agent] -- run_sql --> P[Parse with sqlglot]
+    P --> X[Expand SELECT *]
+    X --> M{Masked column?}
+    M -- in projection --> H[Replace with SHA-256]
+    M -- in a filter --> R[Reject the query]
+    M -- no --> L[Apply LIMIT 200]
+    H --> L
+    L --> W[(Warehouse)]
+    W --> A
+```
+</details>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-work-dark.svg">
+  <img alt="Reference work" src="assets/divider-work-light.svg" width="100%">
+</picture>
+
+Clean-room implementations of the patterns above, built with synthetic data so they can be read, run and reviewed. Each repository has CI, automated tests and a design-decisions section: context, decision, rejected alternatives and impact.
+
 <p>
-  <a href="https://renato425636.github.io/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-renato425636.github.io-1f2328?style=flat-square"></a>
-  <a href="https://linkedin.com/in/renato-assis-schiavon-parente"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Renato_Parente-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
-  <a href="mailto:renatoassisparente@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-renatoassisparente%40gmail.com-555?style=flat-square&logo=gmail&logoColor=white"></a>
+  <a href="https://github.com/Renato425636/gcp-data-governance-terraform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-gcp-data-governance-terraform-dark.svg"><img alt="gcp-data-governance-terraform" src="assets/repo-gcp-data-governance-terraform-light.svg" width="49%"></picture></a>
+  <a href="https://github.com/Renato425636/pii-guard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-pii-guard-dark.svg"><img alt="pii-guard" src="assets/repo-pii-guard-light.svg" width="49%"></picture></a>
+  <a href="https://github.com/Renato425636/streaming-ingestion-reference"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-streaming-ingestion-reference-dark.svg"><img alt="streaming-ingestion-reference" src="assets/repo-streaming-ingestion-reference-light.svg" width="49%"></picture></a>
+  <a href="https://github.com/Renato425636/dbt-lakehouse-template"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-dbt-lakehouse-template-dark.svg"><img alt="dbt-lakehouse-template" src="assets/repo-dbt-lakehouse-template-light.svg" width="49%"></picture></a>
+  <a href="https://github.com/Renato425636/data-access-api"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-data-access-api-dark.svg"><img alt="data-access-api" src="assets/repo-data-access-api-light.svg" width="49%"></picture></a>
+  <a href="https://github.com/Renato425636/agentic-data-catalog"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repo-agentic-data-catalog-dark.svg"><img alt="agentic-data-catalog" src="assets/repo-agentic-data-catalog-light.svg" width="49%"></picture></a>
 </p>
 
-Data engineer with 5+ years designing and operating data platforms across GCP and AWS. I specialise in the layer between raw data and the people, services and AI agents that consume it: **governance and PII protection, self-service access, event-driven ingestion and analytical modelling**. Currently Data Engineer at Nio; previously Itaú Unibanco.
+📐 **[data-system-design](https://github.com/Renato425636/data-system-design)**: how I design data systems. Batch vs. streaming, BigQuery partitioning and clustering, idempotency, backfills, SLOs, data contracts, a worked case study and an ADR template.
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-engineering-dark.svg">
+  <img alt="Engineering practice" src="assets/divider-engineering-light.svg" width="100%">
+</picture>
 
-## Selected impact
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/quality-gates-dark.svg">
+  <img alt="CI quality gates on every pull request: lint and format, strict typing, unit and property tests, contract tests, infrastructure tests, merge" src="assets/quality-gates-light.svg" width="100%">
+</picture>
 
-Outcomes from production work. The code belongs to my employers, so it is not published here.
-
-| Area | What I built | Result |
-|:--|:--|:--|
-| **Data governance & security** | End-to-end framework for PII masking, tokenization, fine-grained IAM/RBAC and Cloud KMS encryption, served through internal REST/GraphQL APIs | Adopted by **45 GCP projects** and **5,000+ tables**, with ~200 ms responses |
-| **Self-service access** | Stateless, multi-tenant service that grants and revokes data access through an API | **~99% less time** to grant access per request |
-| **Data sharing** | Cross-sandbox sharing on BigQuery Analytics Hub with governance guardrails | **15+ teams** sharing data without copies |
-| **Data for AI** | Knowledge Catalog as the metadata and context layer for a multi-agent architecture | Agents find the right tables by metadata, lineage and semantics, within access rules |
-| **Platform modernisation** | Migration of legacy pipelines to serverless AWS (Glue, Athena, S3) | **~43%** of legacy pipelines migrated; processing **~92% faster** |
-
----
-
-## Open-source reference work
-
-Clean-room implementations of the patterns above, built with synthetic data so they can be read, run and reviewed. Each repository includes CI, automated tests and a design-decisions section covering the context, the choice, the alternatives rejected and the impact.
-
-**Governance and security**
-
-| Repository | Summary |
+| Principle | In practice |
 |:--|:--|
-| [gcp-data-governance-terraform](https://github.com/Renato425636/gcp-data-governance-terraform) | Terraform modules that make a BigQuery dataset governed by default: policy tags, masking rules, per-domain CMEK, group-only access and scheduled DLP scans. Tested with a mocked provider, tflint and checkov. |
-| [pii-guard](https://github.com/Renato425636/pii-guard) | PII detection and masking library with Brazilian identifiers validated by check digits, keyed tokenization, pandas support and a CLI that gates CI. |
+| **Contracts at every boundary** | Event schemas, OpenAPI specs and dbt model contracts are written first and enforced in CI |
+| **Safe to re-run** | Idempotency keys on APIs, `delete+insert` incremental models and replayable dead letters, so retries and backfills never duplicate data |
+| **Governed by default** | Sensitivity is declared next to the schema; masking, encryption and access are applied by the platform |
+| **Infrastructure as code** | Terraform modules with `terraform test`, tflint and checkov; tables owned by IaC, never created by a running job |
+| **Decisions on record** | ADRs with the alternatives considered and why they were rejected |
 
-**Data platform**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/divider-stack-dark.svg">
+  <img alt="Toolbox" src="assets/divider-stack-light.svg" width="100%">
+</picture>
 
-| Repository | Summary |
-|:--|:--|
-| [streaming-ingestion-reference](https://github.com/Renato425636/streaming-ingestion-reference) | Pub/Sub → Apache Beam → BigQuery with contract validation, dead-letter routing and event-time windows that correct themselves on late data. Infrastructure in Terraform. |
-| [dbt-lakehouse-template](https://github.com/Renato425636/dbt-lakehouse-template) | Staging → intermediate → marts with enforced model contracts, reconciliation tests and an incremental model that CI proves equivalent to a full refresh. |
-
-**APIs and AI**
-
-| Repository | Summary |
-|:--|:--|
-| [data-access-api](https://github.com/Renato425636/data-access-api) | Spec-first API design in OpenAPI 3.1: idempotency keys, cursor pagination, RFC 9457 errors, ETag/If-Match and OAuth scopes, with contract tests and Spectral rules. |
-| [agentic-data-catalog](https://github.com/Renato425636/agentic-data-catalog) | Metadata catalog served to AI agents over MCP. A SQL gateway enforces column masking on the parsed query, so `SELECT *` and aliases cannot expose PII. |
-
-**System design**
-
-| Repository | Summary |
-|:--|:--|
-| [data-system-design](https://github.com/Renato425636/data-system-design) | Design notes on batch vs. streaming, BigQuery partitioning and clustering, idempotency, backfills, SLOs and data contracts, plus a worked case study and an ADR template. |
-
----
-
-## How I work
-
-- **Governed by default.** Sensitivity is declared next to the schema, and protection is applied by the platform, not left to each team.
-- **Contracts at every boundary.** Event schemas, API specs and model contracts are written first and enforced in CI.
-- **Safe to re-run.** Pipelines and APIs are idempotent, so retries and backfills never duplicate data.
-- **Decisions on record.** Each significant choice is documented with the alternatives considered and why they were rejected.
-
----
-
-## Technical skills
+<p align="center">
+  <img alt="Python, PostgreSQL/SQL, GCP, AWS, Terraform, Docker, FastAPI, Kafka, GitHub Actions, Git, Linux" src="https://skillicons.dev/icons?i=python,postgres,gcp,aws,terraform,docker,fastapi,kafka,githubactions,git,linux&perline=11" height="48">
+</p>
 
 | Area | Tools |
 |:--|:--|
-| **Languages & processing** | Python, SQL, Apache Spark (PySpark), pandas, Databricks |
-| **GCP** | BigQuery, Pub/Sub, Dataflow, Cloud Storage, Analytics Hub, Knowledge Catalog, Cloud KMS |
+| **Backend & APIs** | REST/GraphQL, FastAPI, OpenAPI 3.1, microservices, Docker |
+| **Platform & infrastructure** | Terraform, CI/CD (GitHub Actions), IAM/RBAC, Cloud KMS, Cloud DLP |
+| **Architecture** | Lakehouse, Data Mesh, self-service data platform, event-driven systems |
+| **Data processing** | Python, SQL, Apache Spark (PySpark), Apache Beam, pandas, Databricks |
+| **GCP** | BigQuery, Pub/Sub, Dataflow, Cloud Storage, Analytics Hub, Knowledge Catalog |
 | **AWS** | Glue, Athena, S3, Redshift, EMR, Step Functions |
-| **Streaming & orchestration** | Kafka, Pub/Sub, Apache Beam, Apache Airflow, dbt |
-| **Governance** | IAM/RBAC, data catalog, PII masking, tokenization, data lineage, data quality, observability |
-| **Engineering** | REST/GraphQL APIs, FastAPI, Terraform, Docker, CI/CD, Git |
+| **Orchestration & modelling** | Apache Airflow, dbt, Kafka |
+| **Governance & quality** | Data catalog, PII masking, tokenization, data lineage, data quality, observability |
 
 <details>
 <summary><sub>Earlier studies</sub></summary>
@@ -88,3 +152,5 @@ Clean-room implementations of the patterns above, built with synthetic data so t
 [hephaestus-metric-forge](https://github.com/Renato425636/hephaestus-metric-forge) · [etl_dados_olist](https://github.com/Renato425636/etl_dados_olist) · [etl_dados_olist_optmization](https://github.com/Renato425636/etl_dados_olist_optmization) · [user_sessions](https://github.com/Renato425636/user_sessions) · [etl_pyspark_countries](https://github.com/Renato425636/etl_pyspark_countries)
 
 </details>
+
+<sub>Graphics generated by <a href="scripts/build_assets.py"><code>scripts/build_assets.py</code></a> from the portfolio design system; light and dark variants follow your GitHub theme.</sub>

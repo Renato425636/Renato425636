@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 168" width="1200" height="168" role="img" aria-label="Production impact: 45 GCP projects, 5,000+ tables, ~99% less time to grant access, 15+ teams, ~92% faster processing">
+  <g transform="translate(0.0,0)">
+    <clipPath id="k0"><rect x="0.5" y="0.5" width="226.2" height="167" rx="10"/></clipPath>
+    <rect x="0.5" y="0.5" width="226.2" height="167" rx="10" fill="#dde6df" stroke="#b3c4bb"/>
+    <rect x="0" y="0" width="5" height="168" fill="#ad2f1c" clip-path="url(#k0)"/>
+    <text x="24" y="34" font-family="'Martian Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#39575a">Nº 01</text>
+    <text x="22" y="92" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#10353a">45</text>
+    <text x="24" y="120" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#10353a">GCP projects</text>
+    <text x="24" y="144" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#39575a">on the PII governance framework</text>
+  </g>
+  <g transform="translate(243.2,0)">
+    <clipPath id="k1"><rect x="0.5" y="0.5" width="226.2" height="167" rx="10"/></clipPath>
+    <rect x="0.5" y="0.5" width="226.2" height="167" rx="10" fill="#dde6df" stroke="#b3c4bb"/>
+    <rect x="0" y="0" width="5" height="168" fill="#ad2f1c" clip-path="url(#k1)"/>
+    <text x="24" y="34" font-family="'Martian Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#39575a">Nº 02</text>
+    <text x="22" y="92" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#10353a">5,000+</text>
+    <text x="24" y="120" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#10353a">tables</text>
+    <text x="24" y="144" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#39575a">masked, tokenized and encrypted</text>
+  </g>
+  <g transform="translate(486.4,0)">
+    <clipPath id="k2"><rect x="0.5" y="0.5" width="226.2" height="167" rx="10"/></clipPath>
+    <rect x="0.5" y="0.5" width="226.2" height="167" rx="10" fill="#dde6df" stroke="#b3c4bb"/>
+    <rect x="0" y="0" width="5" height="168" fill="#ad2f1c" clip-path="url(#k2)"/>
+    <text x="24" y="34" font-family="'Martian Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#39575a">Nº 03</text>
+    <text x="22" y="92" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#10353a">~99%</text>
+    <text x="24" y="120" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#10353a">less time</text>
+    <text x="24" y="144" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#39575a">to grant data access</text>
+  </g>
+  <g transform="translate(729.6,0)">
+    <clipPath id="k3"><rect x="0.5" y="0.5" width="226.2" height="167" rx="10"/></clipPath>
+    <rect x="0.5" y="0.5" width="226.2" height="167" rx="10" fill="#dde6df" stroke="#b3c4bb"/>
+    <rect x="0" y="0" width="5" height="168" fill="#ad2f1c" clip-path="url(#k3)"/>
+    <text x="24" y="34" font-family="'Martian Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#39575a">Nº 04</text>
+    <text x="22" y="92" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#10353a">15+</text>
+    <text x="24" y="120" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#10353a">teams</text>
+    <text x="24" y="144" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#39575a">sharing data without copies</text>
+  </g>
+  <g transform="translate(972.8,0)">
+    <clipPath id="k4"><rect x="0.5" y="0.5" width="226.2" height="167" rx="10"/></clipPath>
+    <rect x="0.5" y="0.5" width="226.2" height="167" rx="10" fill="#dde6df" stroke="#b3c4bb"/>
+    <rect x="0" y="0" width="5" height="168" fill="#ad2f1c" clip-path="url(#k4)"/>
+    <text x="24" y="34" font-family="'Martian Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#39575a">Nº 05</text>
+    <text x="22" y="92" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1" fill="#10353a">~92%</text>
+    <text x="24" y="120" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" fill="#10353a">faster</text>
+    <text x="24" y="144" font-family="Archivo, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#39575a">after serverless migration</text>
+  </g>
+</svg>
